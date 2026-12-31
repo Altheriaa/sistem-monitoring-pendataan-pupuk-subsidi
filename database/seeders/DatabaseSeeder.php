@@ -2,24 +2,39 @@
 
 namespace Database\Seeders;
 
+use App\Models\JenisPupuk;
+use App\Models\Pengaturan;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Role;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        foreach (['admin_kios', 'ketua_kelompok', 'petani'] as $role) {
+            Role::findOrCreate($role, 'web');
+        }
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        $pupuk = [
+            'UREA' => 'Urea',
+            'NPK' => 'NPK',
+            'NPK_FORMULA' => 'NPK Formula',
+            'ORGANIK' => 'Organik',
+            'ZA' => 'ZA',
+        ];
+
+        foreach ($pupuk as $kode => $nama) {
+            JenisPupuk::query()->firstOrCreate(['kode' => $kode], ['nama' => $nama]);
+        }
+
+        Pengaturan::query()->firstOrCreate(['key' => 'kode_kios'], ['value' => '']);
+        Pengaturan::query()->firstOrCreate(['key' => 'nama_kios'], ['value' => 'UD. Rahma Tani']);
+
+        $admin = User::query()->firstOrCreate(
+            ['username' => 'admin'],
+            ['name' => 'Admin Kios', 'password' => env('ADMIN_PASSWORD', 'password'), 'is_active' => true],
+        );
+        $admin->assignRole('admin_kios');
     }
 }
