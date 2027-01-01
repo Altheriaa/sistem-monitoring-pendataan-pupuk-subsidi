@@ -25,6 +25,11 @@ Dokumen ini menjabarkan aktor, diagram use case, matriks keterlacakan ke PRD, se
 
 ### 2.1 Ikhtisar Aktor dan Use Case
 
+![Use Case Diagram](./use-case-diagram.png)
+
+<details>
+<summary>Versi teks / Mermaid</summary>
+
 ```mermaid
 flowchart LR
     Tamu["Tamu / Calon Petani"]
@@ -77,7 +82,14 @@ flowchart LR
     Ketua --> UC15
 ```
 
+</details>
+
 ### 2.2 Alur Status Utama
+
+![Alur Perubahan Status](./alur-status-diagram.png)
+
+<details>
+<summary>Versi teks / Mermaid</summary>
 
 ```mermaid
 stateDiagram-v2
@@ -101,6 +113,8 @@ stateDiagram-v2
     diajukan --> ditolak: "Ketua/Admin tolak + alasan (UC-15)"
     disetujui_ketua --> ditolak: "Admin tolak + alasan (UC-15)"
 ```
+
+</details>
 
 ---
 
